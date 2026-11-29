@@ -5,16 +5,16 @@ declare(strict_types=1);
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Validation\ValidationException;
-use Liberu\BusinessWorkflowReconciliation\Actions\StartWorkflowRun;
-use Liberu\BusinessWorkflowReconciliation\Enums\WorkflowRunState;
-use Liberu\BusinessWorkflowReconciliation\Events\WorkflowRunStarted;
-use Liberu\BusinessWorkflowReconciliation\Models\WorkflowRun;
 use Liberu\Platform\BusinessWorkflowReconciliation\Actions\CreateReconciliationCase;
+use Liberu\Platform\BusinessWorkflowReconciliation\Actions\StartWorkflowRun;
 use Liberu\Platform\BusinessWorkflowReconciliation\Actions\TransitionReconciliationCase;
 use Liberu\Platform\BusinessWorkflowReconciliation\Enums\LifecycleStatus;
+use Liberu\Platform\BusinessWorkflowReconciliation\Enums\WorkflowRunState;
 use Liberu\Platform\BusinessWorkflowReconciliation\Events\ReconciliationCaseTransitioned;
+use Liberu\Platform\BusinessWorkflowReconciliation\Events\WorkflowRunStarted;
 use Liberu\Platform\BusinessWorkflowReconciliation\Exceptions\InvalidLifecycleTransition;
 use Liberu\Platform\BusinessWorkflowReconciliation\Models\ReconciliationCase;
+use Liberu\Platform\BusinessWorkflowReconciliation\Models\WorkflowRun;
 
 foreach ([
     __DIR__.'/../../src/Enums/WorkflowRunState.php',
@@ -26,7 +26,7 @@ foreach ([
 }
 
 it('creates and hydrates its aggregate through the domain action', function (): void {
-    $record = (new CreateReconciliationCase)->execute([
+    $record = (new CreateReconciliationCase())->execute([
         'tenant_id' => 'team-1',
         'idempotency_key' => 'request-1',
         'name' => 'Sample record',
@@ -45,7 +45,7 @@ it('creates and hydrates its aggregate through the domain action', function (): 
 it('transitions reconciliation cases across allowed lifecycle states and rejects invalid transitions', function (): void {
     Event::fake([ReconciliationCaseTransitioned::class]);
 
-    $record = (new CreateReconciliationCase)->execute([
+    $record = (new CreateReconciliationCase())->execute([
         'tenant_id' => 'team-1',
         'idempotency_key' => 'transition-1',
         'name' => 'Case A',
@@ -53,7 +53,7 @@ it('transitions reconciliation cases across allowed lifecycle states and rejects
         'metadata' => [],
     ]);
 
-    $transition = new TransitionReconciliationCase;
+    $transition = new TransitionReconciliationCase();
     $active = $transition->execute($record, LifecycleStatus::Active);
     expect($active->status)->toBe(LifecycleStatus::Active->value);
 

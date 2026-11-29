@@ -5,15 +5,15 @@ declare(strict_types=1);
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Validation\ValidationException;
-use Liberu\ExecutiveInsights\Actions\RegisterMetric;
-use Liberu\ExecutiveInsights\Events\MetricRegistered;
-use Liberu\ExecutiveInsights\Models\MetricDefinition;
 use Liberu\Platform\ExecutiveInsights\Actions\CreateInsightSnapshot;
+use Liberu\Platform\ExecutiveInsights\Actions\RegisterMetric;
 use Liberu\Platform\ExecutiveInsights\Actions\TransitionInsightSnapshot;
 use Liberu\Platform\ExecutiveInsights\Enums\LifecycleStatus;
 use Liberu\Platform\ExecutiveInsights\Events\InsightSnapshotTransitioned;
+use Liberu\Platform\ExecutiveInsights\Events\MetricRegistered;
 use Liberu\Platform\ExecutiveInsights\Exceptions\InvalidLifecycleTransition;
 use Liberu\Platform\ExecutiveInsights\Models\InsightSnapshot;
+use Liberu\Platform\ExecutiveInsights\Models\MetricDefinition;
 
 foreach ([
     __DIR__.'/../../src/Models/MetricDefinition.php',
@@ -24,7 +24,7 @@ foreach ([
 }
 
 it('creates and hydrates its aggregate through the domain action', function (): void {
-    $record = (new CreateInsightSnapshot)->execute([
+    $record = (new CreateInsightSnapshot())->execute([
         'tenant_id' => 'team-1',
         'idempotency_key' => 'request-1',
         'name' => 'Sample record',
@@ -43,7 +43,7 @@ it('creates and hydrates its aggregate through the domain action', function (): 
 it('transitions insight snapshots across allowed lifecycle states and rejects invalid transitions', function (): void {
     Event::fake([InsightSnapshotTransitioned::class]);
 
-    $record = (new CreateInsightSnapshot)->execute([
+    $record = (new CreateInsightSnapshot())->execute([
         'tenant_id' => 'team-1',
         'idempotency_key' => 'transition-1',
         'name' => 'Snapshot A',
@@ -51,7 +51,7 @@ it('transitions insight snapshots across allowed lifecycle states and rejects in
         'metadata' => [],
     ]);
 
-    $transition = new TransitionInsightSnapshot;
+    $transition = new TransitionInsightSnapshot();
     $active = $transition->execute($record, LifecycleStatus::Active);
     expect($active->status)->toBe(LifecycleStatus::Active->value);
 
