@@ -36,8 +36,8 @@ use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pag
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\EditTerritory;
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ListTerritories;
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ViewTerritory;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamBackupResource;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamBackupResource\Pages\ListTeamBackups;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource\Pages\ListTeamBackups;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamResource;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamResource\Pages\ListTeams;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource;
