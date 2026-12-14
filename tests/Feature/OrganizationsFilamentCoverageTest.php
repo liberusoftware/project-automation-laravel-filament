@@ -36,8 +36,6 @@ use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pag
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\EditTerritory;
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ListTerritories;
 use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ViewTerritory;
-use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource;
-use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource\Pages\ListTeamBackups;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamResource;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamResource\Pages\ListTeams;
 use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource;
@@ -54,6 +52,8 @@ use Liberu\Foundation\Organizations\Models\TeamBackup;
 use Liberu\Foundation\Organizations\Models\TeamInvitation;
 use Liberu\Foundation\Organizations\Policies\TeamPolicy;
 use Liberu\Foundation\Organizations\Services\TeamManagementService;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource\Pages\ListTeamBackups;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Support\PermissionCatalog;
 use Spatie\Permission\Models\Role as SpatieRole;
