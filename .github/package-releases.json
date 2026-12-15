@@ -705,11 +705,11 @@
   },
   "liberusoftware/roles-permissions-filament": {
     "path": "modules/roles-permissions-filament",
-    "reference": "31c7c3594c03322021a6844ae8c5ade5fd3cc28d",
+    "reference": "6f456f9d1bc9e831cfb45a3c10ec2c20a76395b7",
     "repository": "https://github.com/liberusoftware/module-roles-permissions-filament",
-    "source_signature": "24a4d428577f188fb7d1179ea3bed697c3a03db01a71b8cded060bf40899ba4e",
-    "source_tree": "87dbf2c905140c4b66b131c00dbb78cb7f82918b",
-    "version": "1.8.4"
+    "source_signature": "6533c453ff2d1f479a7894a8b2f45155463bc71b9e1255ad38b47edca5d6301a",
+    "source_tree": "10749b4356a40b79486f3508e363f0069a2021a3",
+    "version": "1.12.0"
   },
   "liberusoftware/scheduler-queues": {
     "path": "modules/scheduler-queues",
