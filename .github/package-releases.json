@@ -17,11 +17,11 @@
   },
   "liberusoftware/analytics-google": {
     "path": "modules/analytics-google",
-    "reference": "b5fbbb1c3fbec17c3f5b070ca109bb3a8b1e7398",
+    "reference": "f811124314851799fa81613bbda30314c5ba7870",
     "repository": "https://github.com/liberusoftware/module-analytics-google",
-    "source_signature": "547a5d31a86054b4e2f3fbbf95311b1d584cb1fad9cf5ac35c7307ae91a48458",
-    "source_tree": "3a88e853dda1ff66584783bee997032fa3912ddd",
-    "version": "1.6.1"
+    "source_signature": "024cd7ff2ff7780e33d1730155ca7c5b7c93ce3b74d928acef58d320fb7d21cf",
+    "source_tree": "07b766919f41f0e6e0d8dae3f2f7b00bae8e3ece",
+    "version": "1.6.2"
   },
   "liberusoftware/analytics-meta": {
     "path": "modules/analytics-meta",
@@ -449,11 +449,11 @@
   },
   "liberusoftware/identity-core-filament": {
     "path": "modules/identity-core-filament",
-    "reference": "4b1cd32a207d3b1c267f236eef87139d3fb700e4",
+    "reference": "5654ea07df09e71abac921dc085dc83a7032da84",
     "repository": "https://github.com/liberusoftware/module-identity-core-filament",
-    "source_signature": "ecebf2eea53d2f2b393e316069f6d1d4527f6871dabcd3726a95fb6fe336f78d",
-    "source_tree": "e3c6e453e8b15c88b8d76e56a0fd12d89bbf274a",
-    "version": "1.8.1"
+    "source_signature": "043f9548d75237d8287a36e71a6413915b80151f9340caafd3792608f6354021",
+    "source_tree": "f7021f78bc0a05b9010df3e63ad0145d439f0d06",
+    "version": "1.8.2"
   },
   "liberusoftware/identity-socialstream": {
     "path": "modules/identity-socialstream",
@@ -481,11 +481,11 @@
   },
   "liberusoftware/jetstream-bridge": {
     "path": "modules/jetstream-bridge",
-    "reference": "d2f3be5646f87e4de202b479ba656f838e0b37da",
+    "reference": "9088c22631a50b39045280ebf22ccfcf31895cba",
     "repository": "https://github.com/liberusoftware/module-jetstream-bridge",
-    "source_signature": "c7e02c88b77aa4bfdc1176df4b06f73cf4086ef993e5d2fa28682a1a159ebf9d",
-    "source_tree": "75a655e353e66932dbc0656e308df08ee2ef5b5a",
-    "version": "1.5.1"
+    "source_signature": "74bb9c144d98d3260062c7af0d1c4641e13e155bd24c5201c53eb46135d6c121",
+    "source_tree": "3f2b8e0f27095aebf1a362962532b83b71ea5cae",
+    "version": "1.5.2"
   },
   "liberusoftware/localization-core": {
     "path": "modules/localization-core",
@@ -689,11 +689,11 @@
   },
   "liberusoftware/profiles": {
     "path": "modules/profiles",
-    "reference": "68ca1997d7ee6e76d40c834adcee3fa70384714b",
+    "reference": "f7f8cb6d1760210eb01326cb686114873c3b4bbc",
     "repository": "https://github.com/liberusoftware/module-profiles",
-    "source_signature": "f9c1f1b782e8c311b9d024f350fd372f2a4c251a98afea42bee2a113596d5a70",
-    "source_tree": "bf9ce1e64895d162c4773418e3f4156016bd9bc4",
-    "version": "1.6.3"
+    "source_signature": "238e08ad12891112c7eb90a18c7b8698b844c0c66a674ac48393f1634d7f66f6",
+    "source_tree": "48d3a65599dc278244920102dfaeeb0cbca37ea2",
+    "version": "1.6.4"
   },
   "liberusoftware/roles-permissions": {
     "path": "modules/roles-permissions",
@@ -729,11 +729,11 @@
   },
   "liberusoftware/search-api": {
     "path": "modules/search-api",
-    "reference": "31898a7b19ad8ca8f5c5db8f43b88ad8167aa80f",
+    "reference": "1ffaa21479c8ff943c5e62b02a77084c75841154",
     "repository": "https://github.com/liberusoftware/module-search-api",
-    "source_signature": "ca75c2d5d487e86681723d6fa341e3df3fb91f0d5a7412c4d9b656b0036c4da9",
-    "source_tree": "996d965fd2b6482e4d0a14fdb81077f096450ea4",
-    "version": "1.6.2"
+    "source_signature": "08fabecadf32efc4f282125991b89ea90e6b90bc08021d73c4fa8125b1bf2448",
+    "source_tree": "4aef605707e9b9f4007a67b11a1bc32e46d177e2",
+    "version": "1.6.3"
   },
   "liberusoftware/sessions-devices": {
     "path": "modules/sessions-devices",
@@ -745,11 +745,11 @@
   },
   "liberusoftware/sessions-devices-filament": {
     "path": "modules/sessions-devices-filament",
-    "reference": "5ae3d684fdf845ed992ee9035290ce217cc1e926",
+    "reference": "d0d348298274a8964e5d69658c793d7438eb5eac",
     "repository": "https://github.com/liberusoftware/module-sessions-devices-filament",
-    "source_signature": "867829dfd4344cc900abc7822e05a1467b5d72d07e09ecf076bf0e598bd0b8f6",
-    "source_tree": "e900f9b7fe67704a22b91dd27ff45f38cf33827e",
-    "version": "1.6.5"
+    "source_signature": "5f2b8664eceacb735a568017bbce6faef1894337d6793561430227cbb46384e3",
+    "source_tree": "515059287803754b76411e23820ea8670069876b",
+    "version": "1.6.6"
   },
   "liberusoftware/settings": {
     "path": "modules/settings",
@@ -817,11 +817,11 @@
   },
   "liberusoftware/theme-support-livewire": {
     "path": "modules/theme-support-livewire",
-    "reference": "5489f3c39ce212abcec9f9b2ad83171074ee2df0",
+    "reference": "f961f15fe3c2dd2103c4c505079c560a116cd12b",
     "repository": "https://github.com/liberusoftware/module-theme-support-livewire",
-    "source_signature": "b4bcbdf0cf83f2d46e69c6bcd2e53b0d87874269d006e3be2722d3610c0562d9",
-    "source_tree": "114bcdd06d9995291dc451a936dac0fb51539d5a",
-    "version": "1.7.0"
+    "source_signature": "a036bd6f77c6c83520c01e07570691158e179d2d1ec38365e48f2063327de947",
+    "source_tree": "06e33c57eaa15849147d9b837664ad68b9892213",
+    "version": "1.7.1"
   },
   "liberusoftware/two-factor-authentication": {
     "path": "modules/two-factor-authentication",
