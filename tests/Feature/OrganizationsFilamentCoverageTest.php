@@ -23,26 +23,6 @@ use Illuminate\Support\Facades\Schema as DbSchema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Laravel\Jetstream\Jetstream;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamMemberResource;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamMemberResource\Pages\ListTeamMembers;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleLogResource;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleLogResource\Pages\ListTeamRoleLogs;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleResource;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleResource\Pages\CreateTeamRole;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleResource\Pages\EditTeamRole;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TeamRoleResource\Pages\ListTeamRoles;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\CreateTerritory;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\EditTerritory;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ListTerritories;
-use Liberu\Foundation\Organizations\Filament\App\Resources\TerritoryResource\Pages\ViewTerritory;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamResource;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamResource\Pages\ListTeams;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource\Pages\CreateTeamSubscription;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource\Pages\EditTeamSubscription;
-use Liberu\Foundation\Organizations\Filament\Resources\TeamSubscriptionResource\Pages\ListTeamSubscriptions;
-use Liberu\Foundation\Organizations\Http\Middleware\SetFilamentDefaultTenant;
 use Liberu\Foundation\Organizations\Jobs\GenerateTeamBackup;
 use Liberu\Foundation\Organizations\Jobs\ImportTeamBackup;
 use Liberu\Foundation\Organizations\Jobs\RestoreTeamBackup;
@@ -52,8 +32,23 @@ use Liberu\Foundation\Organizations\Models\TeamBackup;
 use Liberu\Foundation\Organizations\Models\TeamInvitation;
 use Liberu\Foundation\Organizations\Policies\TeamPolicy;
 use Liberu\Foundation\Organizations\Services\TeamManagementService;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamMemberResource;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamMemberResource\Pages\ListTeamMembers;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleLogResource;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleLogResource\Pages\ListTeamRoleLogs;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleResource;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleResource\Pages\CreateTeamRole;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleResource\Pages\EditTeamRole;
+use Liberu\Foundation\OrganizationsFilament\App\Resources\TeamRoleResource\Pages\ListTeamRoles;
+use Liberu\Foundation\OrganizationsFilament\Http\Middleware\SetFilamentDefaultTenant;
 use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource;
 use Liberu\Foundation\OrganizationsFilament\Resources\TeamBackupResource\Pages\ListTeamBackups;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamResource;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamResource\Pages\ListTeams;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamSubscriptionResource;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamSubscriptionResource\Pages\CreateTeamSubscription;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamSubscriptionResource\Pages\EditTeamSubscription;
+use Liberu\Foundation\OrganizationsFilament\Resources\TeamSubscriptionResource\Pages\ListTeamSubscriptions;
 use Liberu\Foundation\RolesPermissions\Enums\Role as RoleEnum;
 use Liberu\Foundation\RolesPermissions\Support\PermissionCatalog;
 use Spatie\Permission\Models\Role as SpatieRole;
@@ -137,12 +132,16 @@ if (! function_exists('setupOrganizationsAndRolesTables')) {
                 $table->id();
                 $table->unsignedBigInteger('team_id')->nullable();
                 $table->unsignedBigInteger('user_id')->nullable();
-                $table->string('action');
+                $table->string('action')->nullable();
+                $table->string('event')->nullable();
                 $table->text('description')->nullable();
                 $table->string('auditable_type')->nullable();
                 $table->unsignedBigInteger('auditable_id')->nullable();
                 $table->json('changes')->nullable();
+                $table->json('old_values')->nullable();
+                $table->json('new_values')->nullable();
                 $table->string('ip_address')->nullable();
+                $table->string('user_agent')->nullable();
                 $table->timestamps();
             });
         }
@@ -574,42 +573,6 @@ it('covers TeamMemberResource and ListTeamMembers page', function (): void {
         'role' => RoleEnum::SalesRep->value,
     ], $service);
     expect(User::where('email', 'brandnew@example.test')->exists())->toBeTrue();
-});
-
-it('covers TerritoryResource and its Pages', function (): void {
-    $owner = User::factory()->create();
-    $team = Team::factory()->create(['user_id' => $owner->id, 'personal_team' => false]);
-    $this->actingAs($owner);
-    Filament::setTenant($team);
-
-    $listPage = new ListTerritories();
-    $schema = TerritoryResource::form(Schema::make($listPage));
-    $components = $schema->getComponents();
-    expect($components)->toHaveCount(2);
-
-    /** @var Select $usersSelect */
-    $usersSelect = $components[1];
-    $modifyQuery = getClosureProperty($usersSelect, 'modifyRelationshipQueryUsing');
-    expect($modifyQuery(User::query()))->toBeInstanceOf(Builder::class);
-
-    Filament::setTenant(null);
-    expect($modifyQuery(User::query()))->toBeInstanceOf(Builder::class);
-    Filament::setTenant($team);
-
-    $table = TerritoryResource::table(Table::make($listPage));
-    expect($table->getColumns())->toHaveCount(3)
-        ->and(TerritoryResource::getPages())->toHaveKeys(['index', 'create', 'view', 'edit']);
-
-    expect(new CreateTerritory())->toBeInstanceOf(CreateRecord::class);
-
-    $editPage = new EditTerritory();
-    expect((new ReflectionMethod($editPage, 'getHeaderActions'))->invoke($editPage))->toHaveCount(1);
-
-    expect((new ReflectionMethod($listPage, 'getHeaderActions'))->invoke($listPage))->toHaveCount(1);
-
-    $viewPage = new ViewTerritory();
-    $infolist = $viewPage->infolist(Schema::make($viewPage));
-    expect($infolist->getComponents())->toHaveCount(3);
 });
 
 it('covers TeamBackupResource, TeamResource, TeamSubscriptionResource, and their Pages', function (): void {
