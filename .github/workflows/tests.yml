@@ -51,6 +51,7 @@ jobs:
       - name: Restore tracked module sources
         run: |
           git restore --worktree -- modules themes
+          git clean -fd -- modules themes
           composer dump-autoload --no-interaction --no-scripts --optimize
 
       - name: Audit dependencies

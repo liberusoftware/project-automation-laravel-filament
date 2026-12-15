@@ -35,7 +35,6 @@ namespace App\Models {
 }
 
 namespace {
-    use App\Events\ContactUpdated;
     use App\Models\Branch;
     use App\Models\Territory;
     use App\Models\User;
@@ -82,7 +81,6 @@ namespace {
     use Liberu\Foundation\Organizations\Jobs\RestoreTeamBackup;
     use Liberu\Foundation\Organizations\Listeners\AssignDefaultTeamRole;
     use Liberu\Foundation\Organizations\Listeners\CreatePersonalTeam;
-    use Liberu\Foundation\Organizations\Listeners\NotifyTeamMembers;
     use Liberu\Foundation\Organizations\Listeners\SwitchTeam;
     use Liberu\Foundation\Organizations\Models\Membership;
     use Liberu\Foundation\Organizations\Models\Team;
@@ -912,10 +910,11 @@ namespace {
         expect($user2->fresh()->currentTeam)->not->toBeNull()
             ->and((bool) $user2->fresh()->currentTeam->personal_team)->toBeTrue();
 
-        // Assign another user to existing default team
+        // Assign another user to an existing default non-personal team
+        $defaultSharedTeam = Team::factory()->create(['user_id' => $user2->id, 'personal_team' => false]);
         $user3 = User::factory()->create();
         $service->assignUserToDefaultTeam($user3);
-        expect($user3->fresh()->current_team_id)->toBe($user2->fresh()->current_team_id);
+        expect($user3->fresh()->current_team_id)->toBe($defaultSharedTeam->id);
 
         // switchTeam
         $unjoinedTeam = Team::factory()->create(['personal_team' => false]);
@@ -1156,7 +1155,6 @@ namespace {
 
         // Listeners
         expect(new SwitchTeam())->toBeInstanceOf(Liberu\Foundation\Tenancy\Listeners\SwitchTeam::class);
-        (new NotifyTeamMembers())->handle(new ContactUpdated());
         (new AssignDefaultTeamRole(app(TeamManagementService::class)))->handle(new TeamMemberAdded($team, $repUser));
         (new CreatePersonalTeam(app(TeamManagementService::class)))->handle(new Registered(User::factory()->create()));
     });

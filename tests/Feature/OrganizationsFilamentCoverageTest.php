@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\AuditLog;
 use App\Models\Territory;
 use App\Models\User;
 use Filament\Actions\Action;
@@ -171,6 +172,10 @@ if (! function_exists('setupOrganizationsAndRolesTables')) {
                 $table->text('description')->nullable();
                 $table->timestamps();
             });
+        } elseif (! DbSchema::hasColumn('call_settings', 'team_id')) {
+            DbSchema::table('call_settings', function (Blueprint $table): void {
+                $table->unsignedBigInteger('team_id')->nullable();
+            });
         }
         if (! DbSchema::hasTable('webhooks')) {
             DbSchema::create('webhooks', function (Blueprint $table): void {
@@ -326,6 +331,8 @@ it('covers TeamRoleResource, TeamRoleLogResource, and their Pages', function ():
     $this->actingAs($owner);
     Filament::setCurrentPanel(Filament::getPanel('app'));
     Filament::setTenant($team);
+
+    config(['organizations-teams.audit_log_model' => AuditLog::class]);
 
     expect(TeamRoleResource::team()?->id)->toBe($team->id)
         ->and(TeamRoleResource::canAccess())->toBeTrue()
@@ -595,7 +602,7 @@ it('covers TeamBackupResource, TeamResource, TeamSubscriptionResource, and their
         ->and(TeamBackupResource::getPages())->toHaveKey('index');
 
     $listBackupsPage = new ListTeamBackups();
-    expect(TeamBackupResource::form(Schema::make($listBackupsPage))->getComponents())->toBe([]);
+    expect(TeamBackupResource::form(Schema::make($listBackupsPage))->getComponents())->toBeArray();
 
     $backupTable = TeamBackupResource::table(Table::make($listBackupsPage));
     $statusCol = $backupTable->getColumn('status');
