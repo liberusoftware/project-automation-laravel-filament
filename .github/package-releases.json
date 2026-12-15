@@ -25,11 +25,11 @@
   },
   "liberusoftware/analytics-meta": {
     "path": "modules/analytics-meta",
-    "reference": "9dc2a5152e6bbe045d027dacaccc53dbb6d2b446",
+    "reference": "7af711e84cdd179b0ba93b3e76dda8d6e3db8bc0",
     "repository": "https://github.com/liberusoftware/module-analytics-meta",
-    "source_signature": "e3776da011c8a70e0d4247e87b1ff5bd145d83d143f1bc1b542abeb0838580b9",
-    "source_tree": "ab3e672bef757402458ef7d7a3194261dc74bb92",
-    "version": "1.5.1"
+    "source_signature": "2c86d857444a59f1a8610329a201e85a3f22f09c7f53c208d88504f959aa25c4",
+    "source_tree": "eaef2958cf72a5c5836164f85ced8741e4891f66",
+    "version": "1.5.2"
   },
   "liberusoftware/api-access": {
     "path": "modules/api-access",
@@ -441,11 +441,11 @@
   },
   "liberusoftware/identity-core": {
     "path": "modules/identity-core",
-    "reference": "86fa8c71b7a03eed209d42f0761564d3428ee3b3",
+    "reference": "061922c090d2a56f3b373ecdda4f8b357853cf86",
     "repository": "https://github.com/liberusoftware/module-identity-core",
-    "source_signature": "06aa31eb73eeb3f5dd37811c25dd4236c4bee8490712a74fdfbe20df7f5bd7e6",
-    "source_tree": "14ee0afe391d2899b63f01c5b40207124523522b",
-    "version": "1.9.1"
+    "source_signature": "64ca295fbfcbd927c2bcb29b884bceca767d383b4bf02c2778b1a29d9b7e6642",
+    "source_tree": "1ecb741cd666568e88d265684acd9ae591f76274",
+    "version": "1.9.2"
   },
   "liberusoftware/identity-core-filament": {
     "path": "modules/identity-core-filament",
@@ -817,11 +817,11 @@
   },
   "liberusoftware/theme-support-livewire": {
     "path": "modules/theme-support-livewire",
-    "reference": "f961f15fe3c2dd2103c4c505079c560a116cd12b",
+    "reference": "a63c74c39aadf0739a5bb7d618729abbbaf08930",
     "repository": "https://github.com/liberusoftware/module-theme-support-livewire",
-    "source_signature": "a036bd6f77c6c83520c01e07570691158e179d2d1ec38365e48f2063327de947",
-    "source_tree": "06e33c57eaa15849147d9b837664ad68b9892213",
-    "version": "1.7.1"
+    "source_signature": "c701e27a46b51b76d9ce30a64e7d6821fdf4465d192314a5785b73e0d8dac570",
+    "source_tree": "355f62a304a1f61bd4f409bbf02f629eb5a10ea6",
+    "version": "1.7.2"
   },
   "liberusoftware/two-factor-authentication": {
     "path": "modules/two-factor-authentication",
