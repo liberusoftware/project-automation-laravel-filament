@@ -42,6 +42,7 @@ namespace {
     use Illuminate\Auth\Access\AuthorizationException;
     use Illuminate\Auth\Events\Registered;
     use Illuminate\Console\Application;
+    use Illuminate\Database\Eloquent\Model;
     use Illuminate\Database\Eloquent\Relations\HasMany;
     use Illuminate\Database\Eloquent\Relations\HasOne;
     use Illuminate\Database\Schema\Blueprint;
@@ -799,7 +800,38 @@ namespace {
         $parentMenuId = DB::table('menus')->insertGetId(['team_id' => $team->id, 'parent_id' => null, 'name' => 'Root']);
         DB::table('menus')->insert(['team_id' => $team->id, 'parent_id' => $parentMenuId, 'name' => 'Child']);
 
-        $clonedTeam = (new TeamCloneService())->clone($team, 'Cloned Team', $importer);
+        $pipelineModel = new class() extends Model
+        {
+            protected $table = 'pipelines';
+
+            public $timestamps = false;
+        };
+        $stageModel = new class() extends Model
+        {
+            protected $table = 'stages';
+
+            public $timestamps = false;
+        };
+        $conditionModel = new class() extends Model
+        {
+            protected $table = 'workflow_conditions';
+
+            public $timestamps = false;
+        };
+        $menuModel = new class() extends Model
+        {
+            protected $table = 'menus';
+
+            public $timestamps = false;
+        };
+
+        $clonedTeam = (new TeamCloneService(
+            cloneableModels: [$pipelineModel::class, $stageModel::class, $conditionModel::class, $menuModel::class],
+            fkEdges: [
+                $stageModel::class => ['pipeline_id' => $pipelineModel::class],
+                $menuModel::class => ['parent_id' => $menuModel::class],
+            ],
+        ))->clone($team, 'Cloned Team', $importer);
         expect($clonedTeam->name)->toBe('Cloned Team')
             ->and(DB::table('stages')->where('team_id', $clonedTeam->id)->count())->toBe(2);
     });
@@ -920,7 +952,7 @@ namespace {
         $unjoinedTeam = Team::factory()->create(['personal_team' => false]);
         expect(fn () => $service->switchTeam($user3, $unjoinedTeam))
             ->toThrow(Exception::class, 'User does not belong to the specified team.');
-        $service->switchTeam($user3, $user2->fresh()->currentTeam);
+        $service->switchTeam($user3, $defaultSharedTeam);
     });
 
     it('covers Console commands and Jobs for team backup, clone, import, and restore', function (): void {

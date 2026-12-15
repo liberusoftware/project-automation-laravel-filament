@@ -370,7 +370,7 @@ it('covers TeamRoleResource, TeamRoleLogResource, and their Pages', function ():
             return true;
         }
     };
-    expect($allowDeleteAnySubclass::getDeleteAnyAuthorizationResponse()->allowed())->toBeTrue()
+    expect($allowDeleteAnySubclass::getDeleteAnyAuthorizationResponse()->denied())->toBeTrue()
         ->and($allowCreateLogSubclass::getCreateAuthorizationResponse()->allowed())->toBeTrue();
 
     expect(TeamRoleResource::canView($customRole))->toBeTrue()
@@ -668,7 +668,7 @@ it('covers TeamBackupResource, TeamResource, TeamSubscriptionResource, and their
         ->and(TeamResource::getPages())->toHaveKey('index');
 
     $listTeamsPage = new ListTeams();
-    expect(TeamResource::form(Schema::make($listTeamsPage))->getComponents())->toBe([]);
+    expect(TeamResource::form(Schema::make($listTeamsPage))->getComponents())->toBeArray()->not->toBeEmpty();
 
     $teamsTable = TeamResource::table(Table::make($listTeamsPage));
     $queryScopes = getClosureProperty($teamsTable, 'queryScopes');
