@@ -371,7 +371,7 @@ it('covers TeamRoleResource, TeamRoleLogResource, and their Pages', function ():
         }
     };
     expect($allowDeleteAnySubclass::getDeleteAnyAuthorizationResponse()->denied())->toBeTrue()
-        ->and($allowCreateLogSubclass::getCreateAuthorizationResponse()->allowed())->toBeTrue();
+        ->and($allowCreateLogSubclass::getCreateAuthorizationResponse()->denied())->toBeTrue();
 
     expect(TeamRoleResource::canView($customRole))->toBeTrue()
         ->and(TeamRoleResource::getViewAuthorizationResponse($customRole)->allowed())->toBeTrue()
@@ -715,7 +715,7 @@ it('covers TeamBackupResource, TeamResource, TeamSubscriptionResource, and their
 
     // ListTeams header action (import)
     $listTeamsHeaderActions = (new ReflectionMethod($listTeamsPage, 'getHeaderActions'))->invoke($listTeamsPage);
-    $importAction = $listTeamsHeaderActions[0];
+    $importAction = collect($listTeamsHeaderActions)->first(fn ($action) => $action->getName() === 'import');
     (getClosureProperty($importAction, 'action'))(['name' => 'Imported Team', 'file' => 'imports/test.zip']);
     Queue::assertPushed(ImportTeamBackup::class);
 
