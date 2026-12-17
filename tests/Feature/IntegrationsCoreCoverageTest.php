@@ -73,6 +73,7 @@ namespace {
     use GuzzleHttp\Handler\MockHandler;
     use GuzzleHttp\HandlerStack;
     use GuzzleHttp\Psr7\Response as GuzzleResponse;
+    use Illuminate\Database\Eloquent\Builder;
     use Illuminate\Database\Eloquent\Model;
     use Illuminate\Database\Schema\Blueprint;
     use Illuminate\Http\Client\Factory as HttpFactory;
@@ -751,7 +752,7 @@ namespace {
         $fbMessengerMock->shouldReceive('getMessage')->andReturn(['id' => 'fb-msg']);
         $fbMessengerMock->shouldReceive('sendReply')->andReturn(['id' => 'fb-reply']);
 
-        \Illuminate\Database\Eloquent\Builder::macro('ofType', fn (string $type) => $this->where('account_type', $type));
+        Builder::macro('ofType', fn (string $type) => $this->where('account_type', $type));
 
         $messageService = new MessageService($waMock, $fbMessengerMock);
         $allUnread = $messageService->getUnreadMessages();
