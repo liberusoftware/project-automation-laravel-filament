@@ -217,10 +217,10 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "homepage": "https://github.com/liberusoftware/project-automation-laravel-filament",
+    "homepage": "https://github.com/liberusoftware/project-automation-laravel-php-filament",
     "support": {
-        "issues": "https://github.com/liberusoftware/project-automation-laravel-filament/issues",
-        "source": "https://github.com/liberusoftware/project-automation-laravel-filament"
+        "issues": "https://github.com/liberusoftware/project-automation-laravel-php-filament/issues",
+        "source": "https://github.com/liberusoftware/project-automation-laravel-php-filament"
     },
     "repositories": [
         {
