@@ -751,6 +751,8 @@ namespace {
         $fbMessengerMock->shouldReceive('getMessage')->andReturn(['id' => 'fb-msg']);
         $fbMessengerMock->shouldReceive('sendReply')->andReturn(['id' => 'fb-reply']);
 
+        \Illuminate\Database\Eloquent\Builder::macro('ofType', fn (string $type) => $this->where('account_type', $type));
+
         $messageService = new MessageService($waMock, $fbMessengerMock);
         $allUnread = $messageService->getUnreadMessages();
         expect($allUnread['email'])->toHaveCount(2)
